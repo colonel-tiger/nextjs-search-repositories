@@ -1,15 +1,19 @@
 import { SearchResults } from "@/lib/types/components";
+import { Pagination } from "@/ui/pagination/Pagination";
+import { RepositorySkeleton } from "./RepositorySkeleton";
 import Image from "next/image";
 
 export function RepositoryList({
   repositories,
   totalCount,
   isLoading,
+  pagination,
 }: SearchResults) {
   if (isLoading) {
     return (
-      <div className="mt-8 text-center">
-        <p>検索中...</p>
+      <div className="mt-8">
+        <p className="text-sm text-gray-600 mb-4">検索中...</p>
+        <RepositorySkeleton />
       </div>
     );
   }
@@ -77,6 +81,7 @@ export function RepositoryList({
           </div>
         ))}
       </div>
+      <Pagination {...pagination} />
     </div>
   );
 }
