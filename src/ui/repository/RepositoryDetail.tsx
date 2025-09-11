@@ -12,7 +12,7 @@ export function RepositoryDetail({ repository }: Props) {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* リポジトリ名とオーナー情報 */}
-      <div className="flex items-center gap-4 mb-8">
+      <div className="flex items-start gap-4 mb-8">
         <Link
           href={repository.owner.html_url}
           target="_blank"
@@ -28,7 +28,7 @@ export function RepositoryDetail({ repository }: Props) {
           />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold mb-1">
+          <h1 className="text-2xl font-bold mb-4">
             <Link
               href={repository.html_url}
               target="_blank"
@@ -38,7 +38,25 @@ export function RepositoryDetail({ repository }: Props) {
               {repository.full_name}
             </Link>
           </h1>
-          <p className="text-gray-600">{repository.owner.login}</p>
+          <dl className="flex items-center gap-6">
+            <div className="flex items-center gap-2">
+              <dt className="text-sm text-gray-500">言語:</dt>
+              <dd>{repository.language || "未設定"}</dd>
+            </div>
+            <div className="flex items-center gap-2">
+              <dt className="text-sm text-gray-500">ユーザー名:</dt>
+              <dd>
+                <Link
+                  href={repository.owner.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline"
+                >
+                  {repository.owner.login}
+                </Link>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 
@@ -85,21 +103,14 @@ export function RepositoryDetail({ repository }: Props) {
       </div>
 
       {/* その他の情報 */}
-      <div className="mt-8 space-y-4">
-        {/* 言語 */}
-        {repository.language && (
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">言語:</span>
-            <span>{repository.language}</span>
-          </div>
-        )}
-
-        {/* 最終更新日 */}
+      <div className="mt-8">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-500">最終更新:</span>
-          <time dateTime={repository.updated_at}>
-            {new Date(repository.updated_at).toLocaleDateString()}
-          </time>
+          <dt className="text-sm text-gray-500">最終更新:</dt>
+          <dd>
+            <time dateTime={repository.updated_at}>
+              {new Date(repository.updated_at).toLocaleDateString()}
+            </time>
+          </dd>
         </div>
       </div>
     </div>
