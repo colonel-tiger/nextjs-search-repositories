@@ -90,7 +90,11 @@ export function RepositoryList({
           </div>
         ))}
       </div>
-      <Pagination {...pagination} />
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalCount={totalCount}
+        onPageChange={pagination.onPageChange}
+      />
     </div>
   );
 }
