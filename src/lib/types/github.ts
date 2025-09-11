@@ -87,7 +87,7 @@ export type GetRepositoryResponse = Omit<GitHubRepository, "score"> & {
     pull: boolean;
   };
 
-  // ライセンス情報（詳細）
+  // ライセンス情報
   license: {
     key: string;
     name: string;
