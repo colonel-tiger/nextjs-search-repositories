@@ -6,7 +6,7 @@ GitHub API を使用したリポジトリ検索アプリケーションです。
 
 [Vercel](https://vercel.com/)にデプロイしています。
 
-デプロイ URL: [GitHub Repository Search](https://github-repository-search.vercel.app)
+デプロイ URL: [GitHub Repository Search](https://nextjs-repository-search.vercel.app/)
 
 ## 技術スタック
 
