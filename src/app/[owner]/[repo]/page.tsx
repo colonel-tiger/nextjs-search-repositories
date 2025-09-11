@@ -2,6 +2,7 @@
 
 import { GitHubClient } from "@/lib/github/client";
 import { GetRepositoryResponse } from "@/lib/types/github";
+import { RepositoryDetailSkeleton } from "@/ui/repository/RepositoryDetailSkeleton";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -45,19 +46,31 @@ export default function RepositoryDetail({ params }: Props) {
   }, [params.owner, params.repo]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <RepositoryDetailSkeleton />
+      </div>
+    );
   }
 
   if (error) {
-    return <div className="text-red-500">{error}</div>;
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <div className="text-red-500">{error}</div>
+      </div>
+    );
   }
 
   if (!repository) {
-    return <div>リポジトリが見つかりませんでした。</div>;
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-8">
+        <div>リポジトリが見つかりませんでした。</div>
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="max-w-4xl mx-auto px-4 py-8">
       <h1>{repository.full_name}</h1>
       {/* TODO: 詳細情報の表示を実装 */}
     </div>
