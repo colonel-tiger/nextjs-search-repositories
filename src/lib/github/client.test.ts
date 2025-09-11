@@ -1,37 +1,33 @@
 import { config } from "dotenv";
 import { GitHubClient } from "./client";
 
-// .env.localファイルを読み込む
+// .env.local から環境変数を読み込む
 config({ path: ".env.local" });
 
 async function testSearchRepositories() {
+  console.log("GitHub API のテスト開始");
+
   if (!process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN) {
-    console.log(
-      "process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN",
-      process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN
+    throw new Error(
+      "GitHub Access Tokenが設定されていません。.env.localファイルにNEXT_PUBLIC_GITHUB_ACCESS_TOKENを設定してください。"
     );
-    throw new Error("NEXT_PUBLIC_GITHUB_ACCESS_TOKEN is not set");
   }
 
   const client = new GitHubClient(process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN);
 
   try {
-    const result = await client.searchRepositories({
+    const response = await client.searchRepositories({
       q: "react",
-      sort: "stars",
-      order: "desc",
-      per_page: 5,
+      page: 1,
     });
 
-    console.log("Total count:", result.total_count);
-    console.log("First 5 repositories:");
-    result.items.forEach((repo) => {
-      console.log(`- ${repo.full_name} (${repo.stargazers_count} stars)`);
-    });
+    console.log(`総件数: ${response.total_count.toLocaleString()}件`);
+    console.log(`取得件数: ${response.items.length}件`);
+    console.log(`最初のアイテム: ${response.items[0].full_name}`);
   } catch (error) {
-    console.error("Error:", error);
+    console.error("エラーが発生しました:", error);
   }
 }
 
-// Run the test
+// テストを実行
 testSearchRepositories();

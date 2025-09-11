@@ -5,8 +5,14 @@ export type SearchFormProps = {
   isLoading?: boolean;
 };
 
+export type PaginationInfo = {
+  currentPage: number;
+  onPageChange: (page: number) => void;
+};
+
 export type SearchResults = {
   repositories: GitHubRepository[] | null;
   totalCount: number;
   isLoading: boolean;
+  pagination: PaginationInfo;
 };

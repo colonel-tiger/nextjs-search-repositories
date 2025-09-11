@@ -1,15 +1,20 @@
 import { SearchResults } from "@/lib/types/components";
+import { MAX_RESULTS, PER_PAGE } from "@/lib/github/client";
+import { Pagination } from "@/ui/pagination/Pagination";
+import { RepositorySkeleton } from "./RepositorySkeleton";
 import Image from "next/image";
 
 export function RepositoryList({
   repositories,
   totalCount,
   isLoading,
+  pagination,
 }: SearchResults) {
   if (isLoading) {
     return (
-      <div className="mt-8 text-center">
-        <p>検索中...</p>
+      <div className="mt-8">
+        <p className="text-sm text-gray-600 mb-4">検索中...</p>
+        <RepositorySkeleton />
       </div>
     );
   }
@@ -26,10 +31,19 @@ export function RepositoryList({
     );
   }
 
+  const start = (pagination.currentPage - 1) * PER_PAGE + 1;
+  const end = Math.min(pagination.currentPage * PER_PAGE, totalCount);
+  const displayCount = Math.min(totalCount, MAX_RESULTS);
+
   return (
     <div className="mt-8">
       <p className="text-sm text-gray-600 mb-4">
-        {totalCount.toLocaleString()}件のリポジトリが見つかりました
+        {`${start}-${end}件 / ${displayCount.toLocaleString()}件`}
+        {totalCount > MAX_RESULTS && (
+          <span className="ml-1">
+            （検索結果：{totalCount.toLocaleString()}件）
+          </span>
+        )}
       </p>
       <div className="space-y-4">
         {repositories.map((repo) => (
@@ -77,6 +91,11 @@ export function RepositoryList({
           </div>
         ))}
       </div>
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalCount={totalCount}
+        onPageChange={pagination.onPageChange}
+      />
     </div>
   );
 }
