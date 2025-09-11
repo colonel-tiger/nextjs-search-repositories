@@ -3,6 +3,9 @@ import { Pagination } from "@/ui/pagination/Pagination";
 import { RepositorySkeleton } from "./RepositorySkeleton";
 import Image from "next/image";
 
+const MAX_RESULTS = 1000;
+const PER_PAGE = 30;
+
 export function RepositoryList({
   repositories,
   totalCount,
@@ -30,10 +33,19 @@ export function RepositoryList({
     );
   }
 
+  const start = (pagination.currentPage - 1) * PER_PAGE + 1;
+  const end = Math.min(pagination.currentPage * PER_PAGE, totalCount);
+  const displayCount = Math.min(totalCount, MAX_RESULTS);
+
   return (
     <div className="mt-8">
       <p className="text-sm text-gray-600 mb-4">
-        {totalCount.toLocaleString()}件のリポジトリが見つかりました
+        {`${start}-${end}件 / ${displayCount.toLocaleString()}件`}
+        {totalCount > MAX_RESULTS && (
+          <span className="ml-1">
+            （検索結果：{totalCount.toLocaleString()}件）
+          </span>
+        )}
       </p>
       <div className="space-y-4">
         {repositories.map((repo) => (
