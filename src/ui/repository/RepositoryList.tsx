@@ -3,6 +3,7 @@ import { MAX_RESULTS, PER_PAGE } from "@/lib/github/client";
 import { Pagination } from "@/ui/pagination/Pagination";
 import { RepositorySkeleton } from "./RepositorySkeleton";
 import Image from "next/image";
+import Link from "next/link";
 
 export function RepositoryList({
   repositories,
@@ -64,14 +65,12 @@ export function RepositoryList({
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
                   <h2 className="text-lg font-semibold truncate">
-                    <a
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href={`/${repo.owner.login}/${repo.name}`}
                       className="text-blue-600 hover:underline"
                     >
                       {repo.full_name}
-                    </a>
+                    </Link>
                   </h2>
                   {repo.language && (
                     <p className="text-sm text-gray-500 shrink-0">

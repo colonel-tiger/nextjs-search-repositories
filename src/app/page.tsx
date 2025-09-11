@@ -1,6 +1,6 @@
 "use client";
 
-import { GitHubClient, PER_PAGE } from "@/lib/github/client";
+import { GitHubClient } from "@/lib/github/client";
 import { SearchResults } from "@/lib/types/components";
 import { SearchForm } from "@/ui/search-form/SearchForm";
 import { RepositoryList } from "@/ui/repository/RepositoryList";

@@ -56,3 +56,56 @@ export type SearchRepositoriesParams = {
   per_page?: number;
   page?: number;
 };
+
+// リポジトリ詳細のレスポンス型
+// GET /repos/{owner}/{repo} のレスポンス
+export type GetRepositoryResponse = Omit<GitHubRepository, "score"> & {
+  // オーナー情報の追加フィールド
+  owner: GitHubRepository["owner"] & {
+    gravatar_id: string;
+    site_admin: boolean;
+  };
+
+  // リポジトリの設定
+  has_issues: boolean;
+  has_projects: boolean;
+  has_wiki: boolean;
+  has_pages: boolean;
+  has_downloads: boolean;
+  has_discussions: boolean;
+
+  // 追加の統計情報
+  subscribers_count: number;
+  network_count: number;
+
+  // アクセス権限（認証ユーザーの場合のみ）
+  permissions?: {
+    admin: boolean;
+    maintain: boolean;
+    push: boolean;
+    triage: boolean;
+    pull: boolean;
+  };
+
+  // ライセンス情報
+  license: {
+    key: string;
+    name: string;
+    spdx_id: string;
+    url: string;
+    node_id: string;
+  } | null;
+
+  // Organization情報（Organizationのリポジトリの場合のみ）
+  organization?: {
+    login: string;
+    id: number;
+    node_id: string;
+    avatar_url: string;
+    gravatar_id: string;
+    url: string;
+    html_url: string;
+    type: string;
+    site_admin: boolean;
+  };
+};
