@@ -4,10 +4,10 @@ GitHub API を使用したリポジトリ検索アプリケーションです。
 
 ## 技術スタック
 
-- [Next.js](https://nextjs.org/) 14（App Router）
+- [Next.js](https://nextjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
-- [GitHub REST API](https://docs.github.com/ja/rest) v3
+- [GitHub REST API](https://docs.github.com/ja/rest)
 
 ## 環境構築
 
