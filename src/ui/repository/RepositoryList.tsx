@@ -1,10 +1,8 @@
 import { SearchResults } from "@/lib/types/components";
+import { MAX_RESULTS, PER_PAGE } from "@/lib/github/client";
 import { Pagination } from "@/ui/pagination/Pagination";
 import { RepositorySkeleton } from "./RepositorySkeleton";
 import Image from "next/image";
-
-const MAX_RESULTS = 1000;
-const PER_PAGE = 30;
 
 export function RepositoryList({
   repositories,
@@ -93,7 +91,11 @@ export function RepositoryList({
           </div>
         ))}
       </div>
-      <Pagination {...pagination} />
+      <Pagination
+        currentPage={pagination.currentPage}
+        totalCount={totalCount}
+        onPageChange={pagination.onPageChange}
+      />
     </div>
   );
 }

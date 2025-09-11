@@ -7,8 +7,6 @@ export type SearchFormProps = {
 
 export type PaginationInfo = {
   currentPage: number;
-  perPage: number;
-  totalPages: number;
   onPageChange: (page: number) => void;
 };
 

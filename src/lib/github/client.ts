@@ -5,6 +5,11 @@ import {
 
 const GITHUB_API_BASE_URL = "https://api.github.com";
 
+// GitHub APIの検索結果の制限
+export const MAX_RESULTS = 1000; // 検索結果の最大取得件数
+export const PER_PAGE = 20; // 1ページあたりの件数
+export const MAX_PAGES = Math.ceil(MAX_RESULTS / PER_PAGE); // 最大ページ数
+
 export class GitHubApiError extends Error {
   constructor(
     message: string,
@@ -36,8 +41,7 @@ export class GitHubClient {
     // Optional parameters
     if (params.sort) queryParams.append("sort", params.sort);
     if (params.order) queryParams.append("order", params.order);
-    if (params.per_page)
-      queryParams.append("per_page", params.per_page.toString());
+    queryParams.append("per_page", (params.per_page || PER_PAGE).toString());
     if (params.page) queryParams.append("page", params.page.toString());
 
     const response = await fetch(

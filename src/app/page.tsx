@@ -1,17 +1,18 @@
 "use client";
 
+import { GitHubClient, PER_PAGE } from "@/lib/github/client";
+import { SearchResults } from "@/lib/types/components";
 import { SearchForm } from "@/ui/search-form/SearchForm";
 import { RepositoryList } from "@/ui/repository/RepositoryList";
-import { GitHubClient } from "@/lib/github/client";
-import { SearchResults } from "@/lib/types/components";
 import { useState } from "react";
 
-const client = new GitHubClient(process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN!);
+if (!process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN) {
+  throw new Error(
+    "GitHub Access Tokenが設定されていません。.env.localファイルにNEXT_PUBLIC_GITHUB_ACCESS_TOKENを設定してください。"
+  );
+}
 
-// GitHub APIの制限
-const MAX_RESULTS = 1000; // 検索結果の最大取得件数
-const PER_PAGE = 30; // 1ページあたりの件数（デフォルト値）
-const MAX_PAGES = Math.ceil(MAX_RESULTS / PER_PAGE); // 最大ページ数
+const client = new GitHubClient(process.env.NEXT_PUBLIC_GITHUB_ACCESS_TOKEN);
 
 export default function Home() {
   const [searchState, setSearchState] = useState<SearchResults>({
@@ -20,8 +21,6 @@ export default function Home() {
     isLoading: false,
     pagination: {
       currentPage: 1,
-      perPage: PER_PAGE,
-      totalPages: 0,
       onPageChange: () => {},
     },
   });
@@ -39,21 +38,12 @@ export default function Home() {
         page,
       });
 
-      // 検索結果の総数を1000件に制限
-      const limitedTotalCount = Math.min(response.total_count, MAX_RESULTS);
-      const totalPages = Math.min(
-        Math.ceil(limitedTotalCount / PER_PAGE),
-        MAX_PAGES
-      );
-
       setSearchState({
         repositories: response.items,
-        totalCount: response.total_count, // 実際の総件数は表示用に保持
+        totalCount: response.total_count,
         isLoading: false,
         pagination: {
           currentPage: page,
-          perPage: PER_PAGE,
-          totalPages,
           onPageChange: (newPage) => handleSearch(query, newPage),
         },
       });

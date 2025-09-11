@@ -1,16 +1,25 @@
+import { MAX_RESULTS, PER_PAGE, MAX_PAGES } from "@/lib/github/client";
+
 type PaginationProps = {
   currentPage: number;
-  totalPages: number;
+  totalCount: number;
   onPageChange: (page: number) => void;
   siblingCount?: number;
 };
 
 export function Pagination({
   currentPage,
-  totalPages,
+  totalCount,
   onPageChange,
   siblingCount = 3,
 }: PaginationProps) {
+  // 総ページ数を計算（GitHub APIの制限を考慮）
+  const limitedTotalCount = Math.min(totalCount, MAX_RESULTS);
+  const totalPages = Math.min(
+    Math.ceil(limitedTotalCount / PER_PAGE),
+    MAX_PAGES
+  );
+
   // 表示するページ番号の範囲を計算
   let startPage: number;
   let endPage: number;
