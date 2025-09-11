@@ -51,7 +51,7 @@ export function Pagination({
         onClick={() => onPageChange(1)}
         disabled={currentPage === 1}
         aria-label="最初のページへ"
-        className="px-3 py-2 text-sm border rounded hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+        className="px-3 py-2 text-sm border rounded hover:bg-blue-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
       >
         &lt;&lt;
       </button>
@@ -61,7 +61,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="前のページへ"
-        className="px-3 py-2 text-sm border rounded hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+        className="px-3 py-2 text-sm border rounded hover:bg-blue-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
       >
         &lt;
       </button>
@@ -74,9 +74,13 @@ export function Pagination({
           disabled={page === currentPage}
           aria-label={`${page}ページへ`}
           aria-current={page === currentPage ? "page" : undefined}
-          className={`px-3 py-2 text-sm border rounded hover:bg-gray-50 
-            ${page === currentPage ? "bg-gray-100 font-semibold" : ""} 
-            disabled:hover:bg-gray-100 disabled:cursor-not-allowed`}
+          className={`px-3 py-2 text-sm border rounded
+            ${
+              page === currentPage
+                ? "bg-blue-600 text-white border-blue-600 hover:bg-blue-700"
+                : "hover:bg-blue-50"
+            }
+            disabled:cursor-not-allowed`}
         >
           {page}
         </button>
@@ -87,7 +91,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="次のページへ"
-        className="px-3 py-2 text-sm border rounded hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+        className="px-3 py-2 text-sm border rounded hover:bg-blue-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
       >
         &gt;
       </button>
@@ -97,7 +101,7 @@ export function Pagination({
         onClick={() => onPageChange(totalPages)}
         disabled={currentPage === totalPages}
         aria-label="最後のページへ"
-        className="px-3 py-2 text-sm border rounded hover:bg-gray-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+        className="px-3 py-2 text-sm border rounded hover:bg-blue-50 disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
       >
         &gt;&gt;
       </button>
